@@ -24,6 +24,8 @@
     "next-env.d.ts",
     "**/*.ts",
     "**/*.tsx",
+    "../studio/src/**/*.ts",
+    "../studio/src/**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
   ],
