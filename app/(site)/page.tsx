@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import ContactForm from "./components/ContactForm";
-import JsonLd from "./components/JsonLd";
-import SiteHeader from "./components/SiteHeader";
-import { photos, type Photo } from "./photos";
-import { provider } from "./site";
+import ContactForm from "@/app/components/ContactForm";
+import JsonLd from "@/app/components/JsonLd";
+import SiteHeader from "@/app/components/SiteHeader";
+import type { Photo } from "@/app/photos";
+import { providerFor, serviceSlugs } from "@/app/site";
+import { getHome, getPhotos, getService, pageMetadata, telHref } from "@/lib/content";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const generateMetadata = (): Promise<Metadata> => pageMetadata("/");
 
 const icons = {
   couples: (
@@ -46,17 +47,7 @@ const services = [
   { name: "Individual Therapy", href: "/individual-therapy", line: "Personal Growth Support", icon: icons.individual, dot: "bg-[#3d7f86]", lift: "md:top-[46px]" },
 ];
 
-const reasons = [
-  ["Connection", "Stronger family connections"],
-  ["Communication", "Enhanced communication skills"],
-  ["Understanding", "Improved conflict resolution"],
-];
 
-const stories = [
-  ["Emily", "The sessions at Cape Cod Family Therapy transformed our family interactions for the better. We learned to listen and appreciate each other. Highly recommend!"],
-  ["Michael", "The environment was warm and inviting, allowing my daughter to open up about her feelings. We are thankful for the compassionate guidance!"],
-  ["Laura", "The couples therapy helped us reconnect in ways we thought were lost. The support we received was invaluable. Thank you!"],
-];
 
 const button =
   "inline-block rounded-full bg-coral font-semibold text-white transition-colors hover:bg-coral-deep";
@@ -79,10 +70,16 @@ function Snapshot({ photo, className }: { photo: Photo; className: string }) {
   );
 }
 
-export default function Home() {
+export default async function Home() {
+  const [{ settings, hero, mission, about, why, stories, contact }, photos, ...serviceContent] = await Promise.all([
+    getHome(),
+    getPhotos(),
+    ...serviceSlugs.map(getService),
+  ]);
+
   return (
     <>
-      <JsonLd data={{ "@context": "https://schema.org", ...provider }} />
+      <JsonLd data={{ "@context": "https://schema.org", ...providerFor(settings) }} />
       <SiteHeader overlay />
 
       <main id="top">
@@ -99,12 +96,12 @@ export default function Home() {
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(244,245,238,0.88)_45%,rgba(244,245,238,0.74)_72%,transparent_92%)] md:bg-[radial-gradient(42%_62%_at_20%_40%,rgba(244,245,238,0.82)_40%,rgba(244,245,238,0.4)_70%,transparent)]" />
           <div className="relative mx-auto max-w-[1440px] px-6 pt-28 md:px-[10%] md:pt-32">
             <h1 className="text-[clamp(2.75rem,4.9vw,4.5rem)] leading-[0.98] tracking-[-0.02em]">
-              Nurturing Families.
+              {hero.headline1}
               <br />
-              Together.
+              {hero.headline2}
             </h1>
             <p className="mt-4 max-w-[34ch] text-xl font-semibold leading-snug md:max-w-none md:text-[1.75rem]">
-              Empowering family connections and resilience
+              {hero.sub}
             </p>
             <a href="#contact" className={`${button} mt-6 px-10 py-3.5 text-xl`}>
               Contact Us
@@ -112,7 +109,7 @@ export default function Home() {
                 <path d="M4 12h15m-6-6 6 6-6 6" />
               </svg>
             </a>
-            <p className="mt-3 text-base font-semibold">Online throughout Massachusetts</p>
+            <p className="mt-3 text-base font-semibold">{hero.online}</p>
           </div>
           <Image
             src="/images/plum.png"
@@ -143,7 +140,7 @@ export default function Home() {
             <path className="stroke-tide" fill="none" strokeWidth="3" vectorEffect="non-scaling-stroke" d="M0 46C60 22 110 22 190 38S320 58 390 32" />
           </svg>
           <ul className="relative grid grid-cols-2 gap-y-8 bg-foam px-4 pb-8 pt-4 md:h-[222px] md:grid-cols-4 md:rounded-none md:bg-transparent md:p-0">
-            {services.map((s) => (
+            {services.map((s, i) => (
               <li key={s.name} className={`relative text-center ${s.lift}`}>
                 <Link href={s.href} className="group block">
                 <span className={`mx-auto grid size-[76px] place-items-center rounded-full border-[6px] border-foam text-white ${s.dot}`}>
@@ -152,7 +149,7 @@ export default function Home() {
                   </svg>
                 </span>
                 <h2 className="mt-1 font-sans text-lg! tracking-normal! md:text-xl! group-hover:underline">{s.name}</h2>
-                <p className="text-base leading-tight">{s.line}</p>
+                <p className="text-base leading-tight">{serviceContent[i].tagline}</p>
                 </Link>
               </li>
             ))}
@@ -162,16 +159,9 @@ export default function Home() {
         <section className="relative overflow-hidden bg-dune text-foam">
           <div className={`${wrap} relative z-10 grid items-center gap-12 py-16 md:grid-cols-[1.1fr_1fr] md:pb-24 md:pt-12`}>
             <div>
-              <h2 className="lg:whitespace-nowrap">Fostering Family Unity</h2>
-              <p className="mt-5 max-w-[46ch] text-xl">
-                Cape Cod Family Therapy is committed to enhancing family relationships and emotional
-                health. Our approach focuses on creating a supportive environment where families can
-                express themselves, resolve conflicts, and embark on a path of healing together.
-              </p>
-              <p className="mt-4 max-w-[60ch]">
-                We believe that every family has the potential for growth, and we are here to guide
-                each member towards a deeper understanding of themselves and each other.
-              </p>
+              <h2 className="lg:whitespace-nowrap">{mission.heading}</h2>
+              <p className="mt-5 max-w-[46ch] text-xl">{mission.lead}</p>
+              <p className="mt-4 max-w-[60ch]">{mission.body}</p>
             </div>
             <div className="flex items-center justify-center">
               <Snapshot photo={photos.path} className="w-[53%] -rotate-6" />
@@ -189,33 +179,14 @@ export default function Home() {
               <figcaption className="mt-5 font-semibold">Erin Aylmer, MFT</figcaption>
             </figure>
             <div className="max-w-[62ch]">
-              <h2>Empowering Families Through Therapy</h2>
-              <p className="mt-6">
-                At Cape Cod Family Therapy, we are committed to supporting families during their
-                toughest times. Our licensed family therapists provide a safe and welcoming
-                environment where families can explore their challenges and strengthen their
-                connections. We emphasize open dialogue, trust, and empathy in every session.
-              </p>
-              <h3 className="mt-10 text-2xl">Education</h3>
-              <p className="mt-2">
-                Master of Science in Marriage &amp; Family Therapy. Erin brings a wealth of knowledge
-                and experience to the practice. With a focus on evidence-based techniques, Erin is
-                adept at addressing various family issues, including conflict resolution and
-                emotional regulation.
-              </p>
-              <h3 className="mt-8 text-2xl">Experience</h3>
-              <p className="mt-2">
-                With over a decade of experience in wellness and the healing arts, Erin has
-                successfully guided numerous families in overcoming challenges and enhancing their
-                relationships.
-              </p>
-              <h3 className="mt-8 text-2xl">Client-Centered Methodology</h3>
-              <p className="mt-2">
-                Erin&apos;s therapeutic approach is client-centered, focusing on the specific needs
-                and goals of each family. By fostering a safe space for open conversations and
-                addressing the emotional and relational aspects of family life, she aims to cultivate
-                understanding, acceptance, and positive transformations.
-              </p>
+              <h2>{about.heading}</h2>
+              <p className="mt-6">{about.intro}</p>
+              {about.sections.map((section) => (
+                <div key={section.title}>
+                  <h3 className="mt-8 text-2xl">{section.title}</h3>
+                  <p className="mt-2">{section.text}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -223,13 +194,10 @@ export default function Home() {
         <section className="bg-white py-20 md:py-28">
           <div className={`${wrap} grid items-center gap-12 md:grid-cols-[1.3fr_1fr]`}>
             <div>
-              <h2>Why Choose Us</h2>
-              <p className="mt-4 max-w-[52ch]">
-                Cape Cod Family Therapy is dedicated to empowering families and fostering emotional
-                well-being.
-              </p>
+              <h2>{why.heading}</h2>
+              <p className="mt-4 max-w-[52ch]">{why.intro}</p>
               <dl className="mt-8 divide-y divide-tide border-y border-tide">
-                {reasons.map(([term, text]) => (
+                {why.reasons.map(({ title: term, text }) => (
                   <div key={term} className="flex flex-wrap items-baseline justify-between gap-x-6 py-5">
                     <dt className="font-serif text-2xl font-bold">{term}</dt>
                     <dd>{text}</dd>
@@ -242,9 +210,9 @@ export default function Home() {
         </section>
 
         <section className={`${wrap} py-20 md:py-28`}>
-          <h2>What our families are saying</h2>
+          <h2>{stories.heading}</h2>
           <div className="mt-10 grid gap-10 md:grid-cols-3">
-            {stories.map(([name, quote]) => (
+            {stories.items.map(({ name, quote }) => (
               <figure key={name}>
                 <blockquote className="font-serif text-xl leading-relaxed">“{quote}”</blockquote>
                 <figcaption className="mt-4 font-semibold">{name}</figcaption>
@@ -256,16 +224,16 @@ export default function Home() {
         <section id="contact" className="bg-tide/30 py-20 md:py-28">
           <div className={`${wrap} grid gap-12 md:grid-cols-[1fr_1.3fr]`}>
             <div>
-              <h2>Reach out to us today!</h2>
+              <h2>{contact.heading}</h2>
               <p className="mt-6">
-                <a className="font-semibold underline underline-offset-4" href="tel:+12085982589">208-598-2589</a>
+                <a className="font-semibold underline underline-offset-4" href={telHref(settings.phone)}>{settings.phone}</a>
                 <br />
-                <a className="font-semibold underline underline-offset-4" href="mailto:erinaylmer@gmail.com">erinaylmer@gmail.com</a>
+                <a className="font-semibold underline underline-offset-4" href={`mailto:${settings.email}`}>{settings.email}</a>
               </p>
               <p className="mt-4">
-                Mashpee, Mass
+                {settings.address}
                 <br />
-                Serving clients online throughout Massachusetts
+                {settings.availability}
               </p>
             </div>
             <ContactForm />

@@ -1,7 +1,9 @@
 import Link from "next/link";
-import { EMAIL, PHONE, PHONE_HREF, SITE_NAME, services, serviceSlugs } from "../site";
+import { getHome, telHref } from "@/lib/content";
+import { SITE_NAME, services, serviceSlugs } from "../site";
 
-export default function SiteFooter() {
+export default async function SiteFooter() {
+  const { settings } = (await getHome());
   const link = "inline-block py-2 underline-offset-4 hover:underline";
   return (
     <footer className="bg-dune py-12 text-foam">
@@ -13,14 +15,17 @@ export default function SiteFooter() {
                 <Link className={link} href={`/${slug}`}>{services[slug].name}</Link>
               </li>
             ))}
+            <li>
+              <Link className={link} href="/blog">Articles</Link>
+            </li>
           </ul>
         </nav>
         <p>
-          <a className={link} href={PHONE_HREF}>{PHONE}</a>
+          <a className={link} href={telHref(settings.phone)}>{settings.phone}</a>
           <br />
-          <a className={link} href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          <a className={link} href={`mailto:${settings.email}`}>{settings.email}</a>
           <br />
-          Mashpee, Mass. Online throughout Massachusetts.
+          {settings.address}. {settings.availability}.
         </p>
         <p>
           In a crisis? Call or text{" "}

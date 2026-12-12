@@ -11,9 +11,6 @@ export const SITE_URL =
   (vercelHost ? `https://${vercelHost}` : "http://localhost:3000");
 
 export const SITE_NAME = "Cape Cod Family Therapy";
-export const PHONE = "208-598-2589";
-export const PHONE_HREF = "tel:+12085982589";
-export const EMAIL = "erinaylmer@gmail.com";
 
 export const services = {
   "couples-therapy": couples,
@@ -25,13 +22,13 @@ export const services = {
 export type ServiceSlug = keyof typeof services;
 export const serviceSlugs = Object.keys(services) as ServiceSlug[];
 
-export const provider = {
+export const providerFor = ({ email, phone }: { email: string; phone: string }) => ({
   "@type": "ProfessionalService",
   "@id": `${SITE_URL}/#practice`,
   name: SITE_NAME,
   url: SITE_URL,
-  email: EMAIL,
-  telephone: "+1-208-598-2589",
+  email,
+  telephone: `+1-${phone}`,
   address: { "@type": "PostalAddress", addressLocality: "Mashpee", addressRegion: "MA", addressCountry: "US" },
   areaServed: { "@type": "State", name: "Massachusetts" },
-};
+});

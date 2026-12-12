@@ -1,0 +1,48 @@
+// Creates the tables. Safe to run again. Usage: npm run db:setup
+import { getMigrations } from "better-auth/db/migration";
+import { Pool } from "pg";
+
+const pool = new Pool({ connectionString: process.env.DATABASE_URL_UNPOOLED ?? process.env.DATABASE_URL });
+const { runMigrations } = await getMigrations({
+  database: pool,
+  emailAndPassword: { enabled: true },
+  rateLimit: { storage: "database" },
+});
+await runMigrations();
+await pool.query(`
+  create table if not exists content (
+    key text primary key,
+    data jsonb not null,
+    updated_at timestamptz not null default now()
+  );
+  create table if not exists posts (
+    id serial primary key,
+    slug text not null unique,
+    title text not null,
+    excerpt text not null default '',
+    body text not null default '',
+    image text not null default '',
+    seo_title text not null default '',
+    seo_description text not null default '',
+    published boolean not null default false,
+    published_at timestamptz,
+    updated_at timestamptz not null default now()
+  );
+  create table if not exists leads (
+    id serial primary key,
+    created_at timestamptz not null default now(),
+    first_name text not null,
+    last_name text not null,
+    email text not null default '',
+    phone text not null default '',
+    message text not null,
+    status text not null default 'new' check (status in ('new', 'contacted', 'closed')),
+    notes text not null default '',
+    source text not null default '',
+    medium text not null default '',
+    campaign text not null default '',
+    landing_page text not null default ''
+  );
+`);
+await pool.end();
+console.log("Database ready.");

@@ -4,15 +4,32 @@ Website for Erin Aylmer, MFT. Built with Next.js and Tailwind CSS.
 
 ```bash
 npm install
+npx vercel env pull .env.local   # database, photo storage and sign-in settings
+npm run db:setup                 # creates the tables; safe to run again
 npm run dev
 ```
 
-Colors and fonts: [docs/design-notes.md](docs/design-notes.md).
+Add `BETTER_AUTH_SECRET` (any long random string) and `BETTER_AUTH_URL=http://localhost:3000` to `.env.local`.
+Local development uses the same database as the live site unless you point `DATABASE_URL` elsewhere.
 
-## Editing
+Colors and fonts: [DESIGN.md](DESIGN.md).
 
-- Service page text: `content/services/*.json`
-- Photos: `app/photos.ts`
-- Phone, email and service list: `app/site.ts`
+## Admin
+
+Sign in at `/admin`: inquiries and where they came from, articles, page text, photos, search titles.
+
+There is no public sign-up. Create each account from a terminal (it asks for the password):
+
+```bash
+npm run user:create -- name@example.com "Full Name"
+```
+
+The contact form stores contact details and a short message. It is not built for health information,
+and storing any would need HIPAA agreements with the hosting and database providers first.
+
+## Defaults
+
+Text in `content/` and photos in `app/photos.ts` are the starting values. Anything saved in the admin
+replaces them; "Restore original" on the Photos page brings a photo back.
 
 Before launch set `NEXT_PUBLIC_SITE_URL` to the live domain (used in canonical links, the sitemap and structured data).

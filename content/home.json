@@ -1,0 +1,46 @@
+{
+  "settings": {
+    "phone": "208-598-2589",
+    "email": "erinaylmer@gmail.com",
+    "address": "Mashpee, Mass",
+    "availability": "Serving clients online throughout Massachusetts"
+  },
+  "hero": {
+    "headline1": "Nurturing Families.",
+    "headline2": "Together.",
+    "sub": "Empowering family connections and resilience",
+    "online": "Online throughout Massachusetts"
+  },
+  "mission": {
+    "heading": "Fostering Family Unity",
+    "lead": "Cape Cod Family Therapy is committed to enhancing family relationships and emotional health. Our approach focuses on creating a supportive environment where families can express themselves, resolve conflicts, and embark on a path of healing together.",
+    "body": "We believe that every family has the potential for growth, and we are here to guide each member towards a deeper understanding of themselves and each other."
+  },
+  "about": {
+    "heading": "Empowering Families Through Therapy",
+    "intro": "At Cape Cod Family Therapy, we are committed to supporting families during their toughest times. Our licensed family therapists provide a safe and welcoming environment where families can explore their challenges and strengthen their connections. We emphasize open dialogue, trust, and empathy in every session.",
+    "sections": [
+      { "title": "Education", "text": "Master of Science in Marriage & Family Therapy. Erin brings a wealth of knowledge and experience to the practice. With a focus on evidence-based techniques, Erin is adept at addressing various family issues, including conflict resolution and emotional regulation." },
+      { "title": "Experience", "text": "With over a decade of experience in wellness and the healing arts, Erin has successfully guided numerous families in overcoming challenges and enhancing their relationships." },
+      { "title": "Client-Centered Methodology", "text": "Erin's therapeutic approach is client-centered, focusing on the specific needs and goals of each family. By fostering a safe space for open conversations and addressing the emotional and relational aspects of family life, she aims to cultivate understanding, acceptance, and positive transformations." }
+    ]
+  },
+  "why": {
+    "heading": "Why Choose Us",
+    "intro": "Cape Cod Family Therapy is dedicated to empowering families and fostering emotional well-being.",
+    "reasons": [
+      { "title": "Connection", "text": "Stronger family connections" },
+      { "title": "Communication", "text": "Enhanced communication skills" },
+      { "title": "Understanding", "text": "Improved conflict resolution" }
+    ]
+  },
+  "stories": {
+    "heading": "What our families are saying",
+    "items": [
+      { "name": "Emily", "quote": "The sessions at Cape Cod Family Therapy transformed our family interactions for the better. We learned to listen and appreciate each other. Highly recommend!" },
+      { "name": "Michael", "quote": "The environment was warm and inviting, allowing my daughter to open up about her feelings. We are thankful for the compassionate guidance!" },
+      { "name": "Laura", "quote": "The couples therapy helped us reconnect in ways we thought were lost. The support we received was invaluable. Thank you!" }
+    ]
+  },
+  "contact": { "heading": "Reach out to us today!" }
+}

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Figtree, Source_Serif_4 } from "next/font/google";
-import SiteFooter from "./components/SiteFooter";
 import { SITE_NAME, SITE_URL } from "./site";
 import "./globals.css";
 
@@ -24,7 +23,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" data-scroll-behavior="smooth" className={`${serif.variable} ${sans.variable}`}>
       <body>
         {children}
-        <SiteFooter />
       </body>
     </html>
   );

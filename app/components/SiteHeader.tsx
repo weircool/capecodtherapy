@@ -1,10 +1,12 @@
 import Link from "next/link";
-import { PHONE, PHONE_HREF, SITE_NAME, services, serviceSlugs } from "../site";
+import { getHome, telHref } from "@/lib/content";
+import { SITE_NAME, services, serviceSlugs } from "../site";
 import MobileMenu from "./MobileMenu";
 
 const desktop = [
   { href: "/#about", label: "About" },
   { href: "/#services", label: "Services" },
+  { href: "/blog", label: "Articles" },
   { href: "/#contact", label: "Contact" },
 ];
 
@@ -12,11 +14,13 @@ const mobile = [
   { href: "/", label: "Home" },
   ...serviceSlugs.map((slug) => ({ href: `/${slug}`, label: services[slug].name })),
   { href: "/#about", label: "About" },
+  { href: "/blog", label: "Articles" },
   { href: "/#contact", label: "Contact" },
 ];
 
 /** `overlay` lays the header over a photo (home page). */
-export default function SiteHeader({ overlay = false }: { overlay?: boolean }) {
+export default async function SiteHeader({ overlay = false }: { overlay?: boolean }) {
+  const { phone } = (await getHome()).settings;
   return (
     <header className={overlay ? "absolute inset-x-0 top-0 z-30" : "relative z-30 bg-foam"}>
       <div className="mx-auto flex max-w-[1440px] items-start justify-between gap-4 px-5 py-4 md:px-[6%] md:pt-7">
@@ -35,7 +39,7 @@ export default function SiteHeader({ overlay = false }: { overlay?: boolean }) {
             ))}
           </ul>
         </nav>
-        <MobileMenu items={mobile} phone={PHONE} phoneHref={PHONE_HREF} />
+        <MobileMenu items={mobile} phone={phone} phoneHref={telHref(phone)} />
       </div>
     </header>
   );

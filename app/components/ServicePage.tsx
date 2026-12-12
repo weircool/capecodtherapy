@@ -1,28 +1,21 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { photos } from "../photos";
-import { PHONE, PHONE_HREF, SITE_NAME, SITE_URL, provider, services, serviceSlugs, type ServiceSlug } from "../site";
+import { getHome, getPhotos, getService, telHref, type PhotoKey } from "@/lib/content";
+import { SITE_URL, providerFor, serviceSlugs, type ServiceSlug } from "../site";
 import JsonLd from "./JsonLd";
 import SiteHeader from "./SiteHeader";
-
-export function serviceMetadata(slug: ServiceSlug): Metadata {
-  const { title, description, photo } = services[slug];
-  const image = photos[photo as keyof typeof photos].src;
-  return {
-    title,
-    description,
-    alternates: { canonical: `/${slug}` },
-    openGraph: { title, description, url: `/${slug}`, siteName: SITE_NAME, type: "website", images: [image] },
-  };
-}
 
 const wrap = "mx-auto w-full max-w-3xl px-6 md:px-10";
 const button = "inline-block w-full rounded-full bg-coral px-10 py-4 text-center font-semibold text-white transition-colors hover:bg-coral-deep sm:w-auto";
 
-export default function ServicePage({ slug }: { slug: ServiceSlug }) {
-  const service = services[slug];
-  const photo = photos[service.photo as keyof typeof photos];
+export default async function ServicePage({ slug }: { slug: ServiceSlug }) {
+  const [service, photos, { settings }, ...others] = await Promise.all([
+    getService(slug),
+    getPhotos(),
+    getHome(),
+    ...serviceSlugs.filter((s) => s !== slug).map(async (s) => ({ slug: s, ...(await getService(s)) })),
+  ]);
+  const photo = photos[service.photo as PhotoKey];
   const url = `${SITE_URL}/${slug}`;
 
   return (
@@ -31,7 +24,7 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
         data={{
           "@context": "https://schema.org",
           "@graph": [
-            { "@type": "Service", name: service.name, description: service.description, url, provider },
+            { "@type": "Service", name: service.name, description: service.description, url, provider: providerFor(settings) },
             {
               "@type": "BreadcrumbList",
               itemListElement: [
@@ -85,7 +78,7 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
           <div className={wrap}>
             <h2>Reach out to us today</h2>
             <p className="mt-4">
-              Send a message, or call <a className="font-semibold underline underline-offset-4" href={PHONE_HREF}>{PHONE}</a>.
+              Send a message, or call <a className="font-semibold underline underline-offset-4" href={telHref(settings.phone)}>{settings.phone}</a>.
             </p>
             <div className="mt-6">
               <Link href="/#contact" className={button}>Contact Us</Link>
@@ -96,11 +89,11 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
         <nav aria-label="Other services" className={`${wrap} py-14`}>
           <h2>Other services</h2>
           <ul className="mt-5 divide-y divide-tide border-y border-tide">
-            {serviceSlugs.filter((s) => s !== slug).map((s) => (
-              <li key={s}>
-                <Link href={`/${s}`} className="flex flex-col py-4 hover:underline sm:flex-row sm:justify-between">
-                  <span className="font-serif text-2xl font-bold">{services[s].name}</span>
-                  <span>{services[s].tagline}</span>
+            {others.map((other) => (
+              <li key={other.slug}>
+                <Link href={`/${other.slug}`} className="flex flex-col py-4 hover:underline sm:flex-row sm:justify-between">
+                  <span className="font-serif text-2xl font-bold">{other.name}</span>
+                  <span>{other.tagline}</span>
                 </Link>
               </li>
             ))}

@@ -1,0 +1,52 @@
+"use client";
+
+/* eslint-disable @next/next/no-img-element -- admin preview only */
+import { upload } from "@vercel/blob/client";
+import { useState } from "react";
+
+/** Shrinks the photo in the browser first, which also removes location data from phone photos. */
+async function shrink(file: File) {
+  const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+  const scale = Math.min(1, 2400 / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  return new Promise<Blob>((resolve, reject) =>
+    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("Could not read that image."))), "image/jpeg", 0.85),
+  );
+}
+
+export default function ImagePicker({ name, value }: { name: string; value: string }) {
+  const [url, setUrl] = useState(value);
+  const [status, setStatus] = useState("");
+
+  async function pick(file?: File) {
+    if (!file) return;
+    setStatus("Uploading…");
+    try {
+      const base = file.name.replace(/\.[^.]+$/, "").replace(/[^\w-]+/g, "-") || "photo";
+      const blob = await upload(`photos/${base}.jpg`, await shrink(file), {
+        access: "public",
+        handleUploadUrl: "/api/upload",
+        contentType: "image/jpeg",
+      });
+      setUrl(blob.url);
+      setStatus("Uploaded. Press Save to use it.");
+    } catch (error) {
+      setStatus(`Upload failed: ${(error as Error).message}`);
+    }
+  }
+
+  return (
+    <div>
+      {url && <img src={url} alt="" className="mb-2 h-32 rounded-lg object-cover" />}
+      <input type="hidden" name={name} value={url} />
+      <label className="block">
+        Choose a photo
+        <input type="file" accept="image/*" className="mt-1 block w-full" onChange={(e) => pick(e.target.files?.[0])} />
+      </label>
+      <p role="status" className="mt-1">{status}</p>
+    </div>
+  );
+}
