@@ -16,7 +16,7 @@ Families, couples, parents seeking help for a child, and individuals in Massachu
 
 ## Product Purpose
 
-Website for Cape Cod Family Therapy, the practice of Erin Aylmer, MFT. It explains the practice and gets a visitor to make contact.
+Website for Cape Cod Family Therapy, the practice of Erin Aylmer, MS, MMFT. It explains the practice and gets a visitor to make contact.
 
 ## Positioning
 
@@ -30,7 +30,7 @@ A Cape Cod based family therapy practice, seeing clients online throughout Massa
 
 ## Brand Commitments
 
-- Practice name: Cape Cod Family Therapy. Therapist: Erin Aylmer, MFT.
+- Practice name: Cape Cod Family Therapy. Therapist: Erin Aylmer, MS, MMFT.
 - The earlier beige/sage/Allura look is not binding (user, 2026-12-12).
 
 ## Evidence on Hand

@@ -1,6 +1,6 @@
 # Cape Cod Therapy
 
-Website for Erin Aylmer, MFT. Built with Next.js and Tailwind CSS.
+Website for Erin Aylmer, MS, MMFT. Built with Next.js and Tailwind CSS.
 
 ```bash
 npm install

@@ -176,7 +176,7 @@ export default async function Home() {
           <div className="grid gap-12 md:grid-cols-[1fr_1.4fr]">
             <figure>
               <Snapshot photo={photos.erin} className="-rotate-2" />
-              <figcaption className="mt-5 font-semibold">Erin Aylmer, MFT</figcaption>
+              <figcaption className="mt-5 font-semibold">Erin Aylmer, MS, MMFT</figcaption>
             </figure>
             <div className="max-w-[62ch]">
               <h2>{about.heading}</h2>

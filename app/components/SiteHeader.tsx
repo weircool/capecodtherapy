@@ -26,7 +26,7 @@ export default async function SiteHeader({ overlay = false }: { overlay?: boolea
       <div className="mx-auto flex max-w-[1440px] items-start justify-between gap-4 px-5 py-4 md:px-[6%] md:pt-7">
         <Link href="/" className="leading-tight">
           <span className="block font-serif text-[1.35rem] font-bold md:text-[2.4rem]">{SITE_NAME}</span>
-          <span className="text-base font-medium md:text-xl">Erin Aylmer, MFT</span>
+          <span className="text-base font-medium md:text-xl">Erin Aylmer, MS, MMFT</span>
         </Link>
         <nav aria-label="Main" className="hidden md:block">
           <ul className="flex gap-7 pt-2 font-semibold">
