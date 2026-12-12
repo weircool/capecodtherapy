@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getPostById } from "@/lib/posts";
 import { requireUser } from "@/lib/session";
 import { deletePost, savePost } from "../../../actions";
+import Assistant from "../../../Assistant";
 import ImagePicker from "../../../ImagePicker";
 import { button, card, input, quiet, Saved } from "../../../ui";
 
@@ -26,6 +27,7 @@ export default async function EditPost({ params, searchParams }: PageProps<"/adm
           Article (leave a blank line between paragraphs; start a line with ## for a heading, - for a list)
           <textarea className={input} name="body" defaultValue={post?.body} rows={18} />
         </label>
+        <Assistant />
         <ImagePicker name="image" value={post?.image ?? ""} />
         <details>
           <summary className="cursor-pointer underline">Search settings (optional)</summary>

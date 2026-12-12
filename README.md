@@ -24,6 +24,9 @@ There is no public sign-up. Create each account from a terminal (it asks for the
 npm run user:create -- name@example.com "Full Name"
 ```
 
+The article editor has an "Ask Claude" panel. It needs `ANTHROPIC_API_KEY` (an API key from the Claude
+Console, billed per use) and allows 40 requests a day. Set a monthly spend limit in the Console as well.
+
 The contact form stores contact details and a short message. It is not built for health information,
 and storing any would need HIPAA agreements with the hosting and database providers first.
 

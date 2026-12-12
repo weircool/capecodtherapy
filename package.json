@@ -11,6 +11,7 @@
     "user:create": "node --env-file=.env.local scripts/create-user.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
     "@vercel/blob": "^2.9.0",
     "@vercel/functions": "^4.0.0",
     "better-auth": "^1.7.30",
