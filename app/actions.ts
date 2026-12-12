@@ -1,6 +1,7 @@
 "use server";
 
 import { query } from "@/lib/db";
+import { heardAbout } from "@/lib/referrals";
 
 export type LeadState = { ok: boolean; message: string } | null;
 
@@ -16,6 +17,7 @@ export async function submitLead(_: LeadState, form: FormData): Promise<LeadStat
   const email = field("email", 200);
   const phone = field("phone", 40);
   const message = field("message", 2000);
+  const heard = heardAbout.includes(field("heard_about", 100)) ? field("heard_about", 100) : "";
   if (!first || !last || !message) return { ok: false, message: "Add your name and a short message." };
   if (!phone && !email) return { ok: false, message: "Add a phone number or an email so we can reply." };
 
@@ -26,9 +28,9 @@ export async function submitLead(_: LeadState, form: FormData): Promise<LeadStat
     if (Number(count) >= 20) return { ok: false, message: "We could not take your message just now. Please call instead." };
 
     await query(
-      `insert into leads (first_name, last_name, email, phone, message, source, medium, campaign, landing_page)
-       values ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
-      [first, last, email, phone, message, field("source", 200), field("medium", 100), field("campaign", 100), field("landing_page", 200)],
+      `insert into leads (first_name, last_name, email, phone, message, source, medium, campaign, landing_page, heard_about)
+       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
+      [first, last, email, phone, message, field("source", 200), field("medium", 100), field("campaign", 100), field("landing_page", 200), heard],
     );
   } catch (error) {
     console.error("lead insert failed", error);

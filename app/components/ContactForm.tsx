@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { submitLead } from "@/app/actions";
 import { ATTRIBUTION_KEY } from "@/lib/attribution";
+import { heardAbout } from "@/lib/referrals";
 
 const field = "mt-1 w-full rounded-xl border border-ink/60 bg-white px-4 py-3 text-ink caret-coral";
 
@@ -40,6 +41,15 @@ export default function ContactForm() {
       <label className="sm:col-span-2">
         Message
         <textarea className={field} name="message" rows={5} maxLength={2000} required />
+      </label>
+      <label className="sm:col-span-2">
+        How did you hear about us? (optional)
+        <select className={field} name="heard_about" defaultValue="">
+          <option value="">Choose one</option>
+          {heardAbout.map((option) => (
+            <option key={option}>{option}</option>
+          ))}
+        </select>
       </label>
       <label className="hidden" aria-hidden="true">
         Website

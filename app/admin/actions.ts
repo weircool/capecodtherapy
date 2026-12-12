@@ -7,6 +7,7 @@ import { serviceSlugs, services } from "@/app/site";
 import home from "@/content/home.json";
 import { getHome, getPhotos, getService, seoPages } from "@/lib/content";
 import { query } from "@/lib/db";
+import { referralKinds, referralStatuses } from "@/lib/referrals";
 import { requireUser } from "@/lib/session";
 import { readShape, type Shape } from "./fields";
 
@@ -110,7 +111,12 @@ export async function updateLead(id: number, form: FormData) {
   await requireUser();
   const status = text(form, "status");
   if (!["new", "contacted", "closed"].includes(status)) throw new Error("Unknown status");
-  await query("update leads set status = $1, notes = $2 where id = $3", [status, text(form, "notes").slice(0, 2000), id]);
+  await query("update leads set status = $1, notes = $2, referral_id = $3 where id = $4", [
+    status,
+    text(form, "notes").slice(0, 2000),
+    Number(text(form, "referral_id")) || null,
+    id,
+  ]);
   redirect("/admin");
 }
 
@@ -118,4 +124,46 @@ export async function deleteLead(id: number, form: FormData) {
   await requireUser();
   if (form.get("confirm") === "on") await query("delete from leads where id = $1", [id]);
   redirect("/admin");
+}
+
+export async function saveReferral(id: number | null, form: FormData) {
+  await requireUser();
+  const name = text(form, "name").slice(0, 200);
+  if (!name) redirect("/admin/referrals");
+  const kind = text(form, "kind");
+  const status = text(form, "status");
+  const website = text(form, "website");
+  const values = [
+    name,
+    Object.hasOwn(referralKinds, kind) ? kind : "other",
+    text(form, "town"),
+    text(form, "contact_name"),
+    text(form, "phone"),
+    text(form, "email"),
+    /^https?:\/\//.test(website) ? website : website && `https://${website}`,
+    Object.hasOwn(referralStatuses, status) ? status : "to_contact",
+    text(form, "last_contact") || null,
+    text(form, "next_follow_up") || null,
+    text(form, "notes").slice(0, 2000),
+  ];
+  if (id) {
+    await query(
+      `update referrals set name=$1, kind=$2, town=$3, contact_name=$4, phone=$5, email=$6, website=$7,
+       status=$8, last_contact=$9, next_follow_up=$10, notes=$11 where id=$12`,
+      [...values, id],
+    );
+  } else {
+    await query(
+      `insert into referrals (name, kind, town, contact_name, phone, email, website, status, last_contact, next_follow_up, notes)
+       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)`,
+      values,
+    );
+  }
+  redirect("/admin/referrals?saved=1");
+}
+
+export async function deleteReferral(id: number, form: FormData) {
+  await requireUser();
+  if (form.get("confirm") === "on") await query("delete from referrals where id = $1", [id]);
+  redirect("/admin/referrals");
 }

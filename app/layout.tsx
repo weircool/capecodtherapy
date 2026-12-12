@@ -7,6 +7,7 @@ const serif = Source_Serif_4({ variable: "--font-source-serif", subsets: ["latin
 const sans = Figtree({ variable: "--font-figtree", subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   metadataBase: new URL(SITE_URL),
   title: {
     default: "Family & Couples Therapy in Massachusetts | Cape Cod Family Therapy",

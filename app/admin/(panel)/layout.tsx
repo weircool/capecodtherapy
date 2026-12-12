@@ -5,6 +5,7 @@ import SignOut from "./SignOut";
 
 const nav = [
   ["/admin", "Inquiries"],
+  ["/admin/referrals", "Referrals"],
   ["/admin/posts", "Articles"],
   ["/admin/content", "Page text"],
   ["/admin/photos", "Photos"],

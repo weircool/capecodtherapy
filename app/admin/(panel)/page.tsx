@@ -6,11 +6,12 @@ import { button, card, input, quiet } from "../ui";
 type Lead = {
   id: number; received: string; first_name: string; last_name: string; email: string; phone: string;
   message: string; status: string; notes: string; source: string; medium: string; campaign: string; landing_page: string;
+  heard_about: string; referral_id: number | null;
 };
 
 export default async function Inquiries() {
   await requireUser();
-  const [leads, sources] = await Promise.all([
+  const [leads, sources, referrals] = await Promise.all([
     query<Lead>(`select *, to_char(created_at at time zone 'America/New_York', 'Mon FMDD, FMHH12:MI am') as received
                  from leads order by (status = 'closed'), created_at desc limit 200`),
     query<{ source: string; campaign: string; total: string; month: string }>(
@@ -18,6 +19,7 @@ export default async function Inquiries() {
               count(*) filter (where created_at > now() - interval '30 days') as month
        from leads group by 1, 2 order by count(*) desc limit 20`,
     ),
+    query<{ id: number; name: string }>("select id, name from referrals order by name"),
   ]);
 
   return (
@@ -43,6 +45,7 @@ export default async function Inquiries() {
               {lead.campaign && ` / ${lead.campaign}`}
               {lead.landing_page && `. First page: ${lead.landing_page}`}
             </p>
+            {lead.heard_about && <p className="text-sm">Heard about us: {lead.heard_about}</p>}
             <form action={updateLead.bind(null, lead.id)} className="mt-4 grid gap-3 md:grid-cols-[10rem_1fr_auto] md:items-end">
               <label>
                 Status
@@ -55,6 +58,13 @@ export default async function Inquiries() {
               <label>
                 Notes (no health details)
                 <input className={input} name="notes" defaultValue={lead.notes} />
+              </label>
+              <label className="md:col-start-2">
+                Referred by
+                <select className={input} name="referral_id" defaultValue={lead.referral_id ?? ""}>
+                  <option value="">Nobody on the list</option>
+                  {referrals.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
+                </select>
               </label>
               <button className={button}>Save</button>
             </form>

@@ -43,6 +43,23 @@ await pool.query(`
     campaign text not null default '',
     landing_page text not null default ''
   );
+  create table if not exists referrals (
+    id serial primary key,
+    name text not null,
+    kind text not null default 'other',
+    town text not null default '',
+    contact_name text not null default '',
+    phone text not null default '',
+    email text not null default '',
+    website text not null default '',
+    status text not null default 'to_contact' check (status in ('to_contact', 'contacted', 'partner', 'not_now')),
+    last_contact date,
+    next_follow_up date,
+    notes text not null default '',
+    created_at timestamptz not null default now()
+  );
+  alter table leads add column if not exists heard_about text not null default '';
+  alter table leads add column if not exists referral_id int references referrals (id) on delete set null;
 `);
 await pool.end();
 console.log("Database ready.");
