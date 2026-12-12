@@ -1,0 +1,7 @@
+build/
+mocks/
+review/
+shots/
+questions/
+hook.cache.json
+config.local.json

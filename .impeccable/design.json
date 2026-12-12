@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T15:06:25Z",
+  "title": "Design System: Cape Cod Family Therapy",
+  "extensions": {
+    "colorMeta": {
+      "coral": { "role": "primary", "displayName": "Beach Plum Coral", "canonical": "#c9402c", "tonalRamp": ["oklch(15% 0.05 32)", "oklch(27% 0.09 32)", "oklch(38% 0.13 32)", "oklch(49% 0.165 32)", "oklch(57% 0.18 32)", "oklch(70% 0.14 32)", "oklch(83% 0.08 32)", "oklch(95% 0.02 32)"] },
+      "coral-deep": { "role": "primary", "displayName": "Deep Coral", "canonical": "#a93221", "tonalRamp": ["oklch(15% 0.05 31)", "oklch(27% 0.09 31)", "oklch(38% 0.13 31)", "oklch(49% 0.165 31)", "oklch(60% 0.165 31)", "oklch(72% 0.13 31)", "oklch(84% 0.07 31)", "oklch(95% 0.02 31)"] },
+      "ink": { "role": "neutral", "displayName": "Deep Teal Ink", "canonical": "#0c3a3f", "tonalRamp": ["oklch(15% 0.025 205)", "oklch(24% 0.04 205)", "oklch(32% 0.048 205)", "oklch(44% 0.055 205)", "oklch(56% 0.055 205)", "oklch(70% 0.045 205)", "oklch(83% 0.03 205)", "oklch(95% 0.01 205)"] },
+      "dune": { "role": "secondary", "displayName": "Dune Green", "canonical": "#184537", "tonalRamp": ["oklch(15% 0.025 170)", "oklch(25% 0.04 170)", "oklch(35% 0.055 170)", "oklch(46% 0.065 170)", "oklch(58% 0.065 170)", "oklch(71% 0.05 170)", "oklch(83% 0.03 170)", "oklch(95% 0.01 170)"] },
+      "foam": { "role": "neutral", "displayName": "Sea White", "canonical": "#f4f5ee", "tonalRamp": ["oklch(15% 0.008 115)", "oklch(27% 0.012 115)", "oklch(39% 0.015 115)", "oklch(51% 0.016 115)", "oklch(63% 0.016 115)", "oklch(76% 0.014 115)", "oklch(88% 0.012 115)", "oklch(96.6% 0.009 115)"] },
+      "tide": { "role": "tertiary", "displayName": "Tide", "canonical": "#9cc9c6", "tonalRamp": ["oklch(15% 0.02 192)", "oklch(27% 0.035 192)", "oklch(40% 0.05 192)", "oklch(53% 0.06 192)", "oklch(66% 0.06 192)", "oklch(80% 0.048 192)", "oklch(88% 0.03 192)", "oklch(95% 0.012 192)"] },
+      "white": { "role": "neutral", "displayName": "White", "canonical": "#ffffff", "tonalRamp": ["oklch(15% 0 0)", "oklch(27% 0 0)", "oklch(39% 0 0)", "oklch(51% 0 0)", "oklch(63% 0 0)", "oklch(76% 0 0)", "oklch(88% 0 0)", "oklch(100% 0 0)"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headline." },
+      "headline": { "displayName": "Headline", "purpose": "Section headings." },
+      "title": { "displayName": "Title", "purpose": "Subheads and list terms." },
+      "quote": { "displayName": "Quote", "purpose": "Testimonials." },
+      "subhead": { "displayName": "Subhead", "purpose": "Line under the hero headline; 1.25rem on small screens." },
+      "lead": { "displayName": "Lead", "purpose": "Opening paragraph of a feature section." },
+      "body": { "displayName": "Body", "purpose": "Running text." },
+      "label": { "displayName": "Label", "purpose": "Navigation, buttons, attributions, contact links." },
+      "small": { "displayName": "Small", "purpose": "Service descriptions and form note." }
+    },
+    "shadows": [
+      { "name": "print", "value": "0 18px 30px -12px rgba(0,0,0,0.45)", "purpose": "Snapshot prints only." }
+    ],
+    "motion": [
+      { "name": "color-transition", "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "Button hover color change." },
+      { "name": "scroll", "value": "scroll-behavior: smooth", "purpose": "In-page navigation; off under reduced motion." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action style: Contact Us and Submit.",
+      "html": "<button class=\"ds-btn-primary\">Submit</button>",
+      "css": ".ds-btn-primary { background: #c9402c; color: #fff; border: 0; border-radius: 9999px; padding: 16px 40px; font: 600 1.125rem/1.6 Figtree, sans-serif; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4,0,0.2,1); } .ds-btn-primary:hover { background: #a93221; } .ds-btn-primary:focus-visible { outline: 3px solid #c9402c; outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labelled form field on the contact wash.",
+      "html": "<label class=\"ds-field\">First name<input class=\"ds-input\"></label>",
+      "css": ".ds-field { display: block; color: #0c3a3f; font: 400 1.125rem/1.6 Figtree, sans-serif; } .ds-input { display: block; box-sizing: border-box; width: 100%; margin-top: 4px; padding: 12px 16px; background: #fff; color: #0c3a3f; caret-color: #c9402c; border: 1px solid rgba(12,58,63,0.3); border-radius: 12px; font: inherit; } .ds-input:focus-visible { outline: 3px solid #c9402c; outline-offset: 3px; }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Three semibold links, underlined on hover.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">About</a><a href=\"#\">Services</a><a href=\"#\">Contact</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 28px; font: 600 1.125rem/1.6 Figtree, sans-serif; } .ds-nav a { color: #0c3a3f; text-decoration: none; text-underline-offset: 8px; } .ds-nav a:hover { text-decoration: underline; } .ds-nav a:focus-visible { outline: 3px solid #c9402c; outline-offset: 3px; }"
+    },
+    {
+      "name": "Snapshot Print",
+      "kind": "card",
+      "refersTo": "snapshot-print",
+      "description": "Tilted white-bordered photograph, the only shadowed object.",
+      "html": "<div class=\"ds-print\"><div class=\"ds-print-photo\"></div></div>",
+      "css": ".ds-print { width: 240px; padding: 12px; background: #fff; box-shadow: 0 18px 30px -12px rgba(0,0,0,0.45); transform: rotate(-6deg); } .ds-print-photo { aspect-ratio: 5 / 4; background: linear-gradient(180deg, #9cc9c6 55%, #184537 55%); }"
+    },
+    {
+      "name": "Service Marker",
+      "kind": "custom",
+      "refersTo": "service-marker",
+      "description": "Round icon marker with name and one line, set along the tide band.",
+      "html": "<div class=\"ds-service\"><span class=\"ds-service-dot\"><svg viewBox=\"0 0 24 24\" width=\"36\" height=\"36\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 18s-7-4.2-7-9a3.6 3.6 0 0 1 7-1.4A3.6 3.6 0 0 1 19 9c0 4.8-7 9-7 9Z\"/></svg></span><strong>Couples Therapy</strong><span>Rebuilding Connections</span></div>",
+      "css": ".ds-service { display: grid; justify-items: center; text-align: center; padding: 16px; background: #f4f5ee; color: #0c3a3f; font: 400 1rem/1.25 Figtree, sans-serif; } .ds-service strong { margin-top: 4px; font-size: 1.25rem; font-weight: 700; line-height: 1.4; } .ds-service-dot { display: grid; place-items: center; width: 76px; height: 76px; box-sizing: border-box; border: 6px solid #f4f5ee; border-radius: 9999px; background: #0c3a3f; color: #fff; }"
+    },
+    {
+      "name": "Reason Row",
+      "kind": "custom",
+      "description": "Term and description between tide hairlines.",
+      "html": "<dl class=\"ds-reasons\"><div><dt>Connection</dt><dd>Stronger family connections</dd></div><div><dt>Communication</dt><dd>Enhanced communication skills</dd></div></dl>",
+      "css": ".ds-reasons { margin: 0; border-top: 1px solid #9cc9c6; color: #0c3a3f; font: 400 1.125rem/1.6 Figtree, sans-serif; } .ds-reasons div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 24px; padding: 20px 0; border-bottom: 1px solid #9cc9c6; } .ds-reasons dt { font: 700 1.5rem/1.333 'Source Serif 4', serif; } .ds-reasons dd { margin: 0; }"
+    },
+    {
+      "name": "Testimonial",
+      "kind": "custom",
+      "description": "Unboxed serif quote with first name.",
+      "html": "<figure class=\"ds-quote\"><blockquote>&ldquo;The couples therapy helped us reconnect in ways we thought were lost.&rdquo;</blockquote><figcaption>Laura</figcaption></figure>",
+      "css": ".ds-quote { margin: 0; color: #0c3a3f; } .ds-quote blockquote { margin: 0; font: 400 1.25rem/1.625 'Source Serif 4', serif; } .ds-quote figcaption { margin-top: 16px; font: 600 1.125rem/1.6 Figtree, sans-serif; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Dune Snapshot",
+    "overview": "The system puts the Cape shore and family snapshots into one picture: what grows together on the dune. A sunset dune photograph, painted beach plum, rose hips and beach grass, a sea-white tide band with a pale tide line, deep dune green, a coral action color, deep teal serif headlines and a rounded sans body.\n\nThe page is warm and roomy. Large serif headings carry the voice, plain sans carries the reading, and full-width color fields change the ground from one section to the next. Photographs of families appear as loose prints set down at a slight angle. The shore appears at the edges and in the shape of the tide band.",
+    "keyCharacteristics": [
+      "Warm sea-white ground with deep teal ink, broken by dune-green fields.",
+      "One action color, coral, on pill-shaped buttons.",
+      "Bold serif headings over a rounded sans body.",
+      "White-bordered snapshot prints, tilted, casting one soft shadow.",
+      "Painted shore plants as edge decoration and a curved tide line as divider."
+    ],
+    "rules": [
+      { "name": "The Coral Acts Rule", "body": "Coral is the only button fill. It also colors focus, caret and one service marker, and it appears in the painted flowers. It is not used for running text or section grounds.", "section": "colors" },
+      { "name": "The Changing Ground Rule", "body": "Neighboring sections are separated by a change of ground (sea white, dune green, white, tide wash), not by boxes or shadows.", "section": "colors" },
+      { "name": "The Serif Speaks Rule", "body": "The serif is for the practice name, headings, list terms and quotes. Navigation, buttons, forms and body copy are Figtree, as are the four service names, which are headings set small in bold sans.", "section": "typography" },
+      { "name": "The Only Prints Lift Rule", "body": "Buttons, fields, lists and sections carry no shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do put deep teal ink on sea white, white and tide wash, and sea white on dune green.",
+      "Do keep a sea-white scrim between hero copy and the photograph.",
+      "Do keep shore art at outer edges, decorative and clear of copy.",
+      "Do separate list items and quotes with hairlines or space.",
+      "Do honor reduced motion; smooth scrolling turns off with it."
+    ],
+    "donts": [
+      "Don't fill a button with any color but coral.",
+      "Don't set buttons, navigation or form text in the serif.",
+      "Don't add shadows to anything but snapshot prints."
+    ]
+  }
+}

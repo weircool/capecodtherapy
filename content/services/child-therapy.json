@@ -1,0 +1,31 @@
+{
+  "name": "Child Therapy",
+  "tagline": "Supporting Young Minds",
+  "photo": "tree",
+  "title": "Online Child Therapy in Massachusetts",
+  "description": "Online child therapy across Massachusetts with Erin Aylmer, MFT. Support for big feelings, behavior changes and family transitions.",
+  "heading": "Child therapy in Massachusetts, online",
+  "intro": "Children often show what they cannot yet say. Child therapy gives your child room to make sense of feelings, and gives you a way to support them at home.",
+  "reasons": [
+    "Big feelings, meltdowns or outbursts",
+    "Worry that gets in the way of school, sleep or friends",
+    "Changes in behavior or mood",
+    "Separation, divorce, a move or a loss",
+    "Trouble getting along with siblings"
+  ],
+  "work": "The work centers on helping your child name and manage feelings, and on helping the adults around them respond in ways that build trust. Ask how parents take part and which ages are a good fit for online sessions.",
+  "faqs": [
+    {
+      "q": "Are sessions online?",
+      "a": "Yes. Cape Cod Family Therapy serves clients online throughout Massachusetts."
+    },
+    {
+      "q": "How do I get started?",
+      "a": "Send a message through the contact form, call 208-598-2589, or email erinaylmer@gmail.com."
+    },
+    {
+      "q": "What about fees and insurance?",
+      "a": "Ask when you get in touch, along with any questions about scheduling."
+    }
+  ]
+}
