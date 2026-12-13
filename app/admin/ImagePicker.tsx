@@ -3,6 +3,7 @@
 /* eslint-disable @next/next/no-img-element -- admin preview only */
 import { upload } from "@vercel/blob/client";
 import { useState } from "react";
+import PhotoMaker from "./PhotoMaker";
 
 /** Shrinks the photo in the browser first, which also removes location data from phone photos. */
 async function shrink(file: File) {
@@ -17,7 +18,7 @@ async function shrink(file: File) {
   );
 }
 
-export default function ImagePicker({ name, value }: { name: string; value: string }) {
+export default function ImagePicker({ name, value, generate }: { name: string; value: string; generate?: boolean }) {
   const [url, setUrl] = useState(value);
   const [status, setStatus] = useState("");
 
@@ -47,6 +48,7 @@ export default function ImagePicker({ name, value }: { name: string; value: stri
         <input type="file" accept="image/*" className="mt-1 block w-full" onChange={(e) => pick(e.target.files?.[0])} />
       </label>
       <p role="status" className="mt-1">{status}</p>
+      {generate && <PhotoMaker onPick={pick} />}
     </div>
   );
 }

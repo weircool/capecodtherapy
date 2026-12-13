@@ -63,6 +63,11 @@ await pool.query(`
     user_id text not null,
     created_at timestamptz not null default now()
   );
+  create table if not exists image_requests (
+    id serial primary key,
+    user_id text not null,
+    created_at timestamptz not null default now()
+  );
   alter table leads add column if not exists heard_about text not null default '';
   alter table leads add column if not exists referral_id int references referrals (id) on delete set null;
 `);

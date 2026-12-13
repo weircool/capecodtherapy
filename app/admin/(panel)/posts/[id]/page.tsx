@@ -28,7 +28,7 @@ export default async function EditPost({ params, searchParams }: PageProps<"/adm
           <textarea className={input} name="body" defaultValue={post?.body} rows={18} />
         </label>
         <Assistant />
-        <ImagePicker name="image" value={post?.image ?? ""} />
+        <ImagePicker name="image" value={post?.image ?? ""} generate />
         <details>
           <summary className="cursor-pointer underline">Search settings (optional)</summary>
           <label className="mt-3 block">Search title<input className={input} name="seo_title" defaultValue={post?.seo_title} /></label>

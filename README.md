@@ -27,6 +27,11 @@ npm run user:create -- name@example.com "Full Name"
 The article editor has an "Ask Claude" panel. It needs `ANTHROPIC_API_KEY` (an API key from the Claude
 Console, billed per use) and allows 40 requests a day. Set a monthly spend limit in the Console as well.
 
+Article and page photos can also be made with AI (not the portrait). Erin describes the picture, sees and
+edits the full prompt, can press "Claude assist image prompt" for a polished version, then generates and
+decides whether to use it. It needs `OPENAI_API_KEY` in Vercel (billed per picture, 20 a day); the Claude
+button needs `ANTHROPIC_API_KEY`. `npm run db:setup` creates the table that counts pictures.
+
 The contact form stores contact details and a short message. It is not built for health information,
 and storing any would need HIPAA agreements with the hosting and database providers first.
 

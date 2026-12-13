@@ -25,7 +25,7 @@ export default async function Photos({ searchParams }: PageProps<"/admin/photos"
         {(Object.keys(names) as (keyof typeof names)[]).map((slot) => (
           <form key={`${slot}-${photos[slot].src}`} action={savePhoto.bind(null, slot)} className={`${card} grid gap-3`}>
             <h2 className="text-xl!">{names[slot]}</h2>
-            <ImagePicker name="image" value={photos[slot].src} />
+            <ImagePicker name="image" value={photos[slot].src} generate={slot !== "erin"} />
             <label>
               Description (read aloud to blind visitors)
               <input className={input} name="alt" defaultValue={photos[slot].alt} />
