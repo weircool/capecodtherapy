@@ -4,6 +4,7 @@
 import { upload } from "@vercel/blob/client";
 import { useState } from "react";
 import PhotoMaker from "./PhotoMaker";
+import { quiet } from "./ui";
 
 /** Shrinks the photo in the browser first, which also removes location data from phone photos. */
 async function shrink(file: File) {
@@ -43,9 +44,10 @@ export default function ImagePicker({ name, value, generate }: { name: string; v
     <div>
       {url && <img src={url} alt="" className="mb-2 h-32 rounded-lg object-cover" />}
       <input type="hidden" name={name} value={url} />
-      <label className="block">
+      {/* The browser's own "Choose File" button is hidden so there is only one, but stays reachable by keyboard. */}
+      <label className={`${quiet} inline-block focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ink`}>
         Choose a photo
-        <input type="file" accept="image/*" className="mt-1 block w-full" onChange={(e) => pick(e.target.files?.[0])} />
+        <input type="file" accept="image/*" className="sr-only" onChange={(e) => pick(e.target.files?.[0])} />
       </label>
       <p role="status" className="mt-1">{status}</p>
       {generate && <PhotoMaker onPick={pick} />}
