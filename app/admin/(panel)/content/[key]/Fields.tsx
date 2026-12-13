@@ -2,7 +2,7 @@ import type { Shape } from "../../../fields";
 import { card, input } from "../../../ui";
 
 const label = (key: string) =>
-  ({ q: "Question", a: "Answer", headline1: "Headline, first line", headline2: "Headline, second line", sub: "Line under headline", contactLabel: "Contact button text", contactLink: "Contact button link (/#contact is the form; or /couples-therapy, or https://…)", submitLabel: "Form send button text" })[key] ??
+  ({ q: "Question", a: "Answer", headline1: "Headline, first line", headline2: "Headline, second line", sub: "Line under headline", contactLabel: "Contact button text", contactLink: "Contact button link (/#contact is the form; or /couples-therapy, or https://…)", submitLabel: "Form send button text", menu: "Top menu on computers", phoneMenu: "Menu on phones", label: "Name in menu", href: "Link (/blog, /#about, /couples-therapy, or https://…)" })[key] ??
   key.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
 
 export default function Fields({ shape, value, path, name }: { shape: Shape; value: Shape; path: string; name: string }) {

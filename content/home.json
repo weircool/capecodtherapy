@@ -10,6 +10,22 @@
     "contactLink": "/#contact",
     "submitLabel": "Submit"
   },
+  "menu": [
+    { "label": "About", "href": "/#about" },
+    { "label": "Services", "href": "/#services" },
+    { "label": "Articles", "href": "/blog" },
+    { "label": "Contact", "href": "/#contact" }
+  ],
+  "phoneMenu": [
+    { "label": "Home", "href": "/" },
+    { "label": "Couples Therapy", "href": "/couples-therapy" },
+    { "label": "Child Therapy", "href": "/child-therapy" },
+    { "label": "Family Therapy", "href": "/family-therapy" },
+    { "label": "Individual Therapy", "href": "/individual-therapy" },
+    { "label": "About", "href": "/#about" },
+    { "label": "Articles", "href": "/blog" },
+    { "label": "Contact", "href": "/#contact" }
+  ],
   "hero": {
     "headline1": "Nurturing Families.",
     "headline2": "Together.",

@@ -26,8 +26,8 @@ export default function MobileMenu({ items, phone, phoneHref }: { items: Item[];
           </button>
           <nav aria-label="Mobile">
             <ul className="mt-4 divide-y divide-foam/20">
-              {items.map((item) => (
-                <li key={item.href}>
+              {items.map((item, i) => (
+                <li key={i}>
                   <Link href={item.href} onClick={close} className="block py-4 font-serif text-2xl font-bold">
                     {item.label}
                   </Link>

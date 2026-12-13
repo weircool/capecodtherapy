@@ -59,15 +59,28 @@ export async function pageMetadata(path: SeoPath) {
   };
 }
 
+/** A link typed in the admin, or null if it is not one we can safely use. */
+function safeLink(value: string) {
+  const link = value.startsWith("#") ? `/${value}` : value; // page sections are on the home page
+  return /^(\/(?!\/)|https?:\/\/|mailto:|tel:)/.test(link) ? link : null;
+}
+
 /** Button text and link from the admin, falling back to the defaults if blank or unusable. */
 export function buttonsFrom({ buttons }: Home) {
-  let link = buttons.contactLink;
-  if (link.startsWith("#")) link = `/${link}`; // the form is on the home page
   return {
     contactLabel: buttons.contactLabel || home.buttons.contactLabel,
-    contactLink: /^(\/(?!\/)|https?:\/\/|mailto:|tel:)/.test(link) ? link : home.buttons.contactLink,
+    contactLink: safeLink(buttons.contactLink) ?? home.buttons.contactLink,
     submitLabel: buttons.submitLabel || home.buttons.submitLabel,
   };
+}
+
+/** Menu items with a name and a usable link. An emptied menu goes back to the default. */
+export function menuFrom(items: Home["menu"], fallback: Home["menu"]) {
+  const usable = items.flatMap(({ label, href }) => {
+    const link = safeLink(href);
+    return label && link ? [{ label, href: link }] : [];
+  });
+  return usable.length ? usable : fallback;
 }
 
 export const telHref = (phone: string) => `tel:+1${phone.replace(/\D/g, "").slice(-10)}`;
