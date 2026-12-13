@@ -4,6 +4,7 @@ import { services, type ServiceSlug } from "@/app/site";
 import { photos, type Photo } from "@/app/photos";
 import home from "@/content/home.json";
 import { query } from "./db";
+import { ornamentDefaults } from "./ornaments";
 
 /** Text in the repo is the default; anything saved in the admin replaces it. */
 async function stored<T extends object>(key: string, defaults: T): Promise<T> {
@@ -22,6 +23,8 @@ export type Seo = { title: string; description: string; image: string };
 export const getHome = () => stored<Home>("home", home);
 export const getService = (slug: ServiceSlug) => stored<Service>(`service:${slug}`, services[slug]);
 export const getPhotos = () => stored<Record<PhotoKey, Photo>>("photos", photos);
+
+export const getOrnaments = () => stored<typeof ornamentDefaults>("ornaments", ornamentDefaults);
 
 export const seoPages = {
   "/": {

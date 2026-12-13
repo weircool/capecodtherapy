@@ -5,8 +5,9 @@ import { redirect } from "next/navigation";
 import { photos } from "@/app/photos";
 import { serviceSlugs, services } from "@/app/site";
 import home from "@/content/home.json";
-import { getHome, getPhotos, getService, seoPages } from "@/lib/content";
+import { getHome, getOrnaments, getPhotos, getService, seoPages } from "@/lib/content";
 import { query } from "@/lib/db";
+import { cleanOrnament, decoratedPages, ornamentDefaults } from "@/lib/ornaments";
 import { referralKinds, referralStatuses } from "@/lib/referrals";
 import { requireUser } from "@/lib/session";
 import { readShape, type Shape } from "./fields";
@@ -40,6 +41,23 @@ export async function saveContent(key: string, form: FormData) {
   if (slug) data.photo = (current as { photo: string }).photo; // photos are changed on the Photos page
   await save(slug ? `service:${slug}` : "home", data);
   redirect(`/admin/content/${key}?saved=1`);
+}
+
+export async function saveOrnaments(pageKey: string, form: FormData) {
+  await requireUser();
+  if (!Object.hasOwn(decoratedPages, pageKey)) throw new Error("Unknown page");
+  const next = { ...(await getOrnaments()) };
+  for (const { id } of decoratedPages[pageKey].spots) {
+    next[id] =
+      form.get("intent") === "reset"
+        ? ornamentDefaults[id]
+        : cleanOrnament(
+            Object.fromEntries(Object.keys(ornamentDefaults[id]).map((field) => [field, form.get(`${id}.${field}`)])),
+            ornamentDefaults[id],
+          );
+  }
+  await save("ornaments", next);
+  redirect(`/admin/decorate?page=${pageKey}&saved=1`);
 }
 
 export async function savePhoto(slot: string, form: FormData) {

@@ -9,6 +9,7 @@ const nav = [
   ["/admin/posts", "Articles"],
   ["/admin/content", "Page text"],
   ["/admin/photos", "Photos"],
+  ["/admin/decorate", "Decorate"],
   ["/admin/seo", "SEO"],
   ["/admin/account", "Account"],
 ];

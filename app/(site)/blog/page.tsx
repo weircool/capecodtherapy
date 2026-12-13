@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import Decorated from "@/app/components/Decorated";
 import SiteHeader from "@/app/components/SiteHeader";
 import { pageMetadata } from "@/lib/content";
 import { getPublishedPosts } from "@/lib/posts";
@@ -11,7 +12,9 @@ export default async function Blog() {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto w-full max-w-3xl px-6 py-10 md:px-10 md:py-16">
+      <main>
+        <Decorated as="div" spot="blog.list">
+        <div className="mx-auto w-full max-w-3xl px-6 py-10 md:px-10 md:py-16">
         <h1 className="text-[2.25rem] md:text-[3.25rem]">Articles</h1>
         {posts.length === 0 && <p className="mt-6">New articles are on the way.</p>}
         <ul className="mt-8 divide-y divide-tide">
@@ -28,6 +31,8 @@ export default async function Blog() {
             </li>
           ))}
         </ul>
+        </div>
+        </Decorated>
       </main>
     </>
   );

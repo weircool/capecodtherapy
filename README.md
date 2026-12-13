@@ -30,6 +30,10 @@ Console, billed per use) and allows 40 requests a day. Set a monthly spend limit
 The contact form stores contact details and a short message. It is not built for health information,
 and storing any would need HIPAA agreements with the hosting and database providers first.
 
+The "Decorate" screen sets the plants, dividers, photo garland and background for each page section.
+Artwork is listed in `lib/ornaments.ts`; to add a plant, put a transparent image in `public/images/plants`
+and add it there.
+
 ## Defaults
 
 Text in `content/` and photos in `app/photos.ts` are the starting values. Anything saved in the admin

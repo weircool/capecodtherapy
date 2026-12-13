@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "@/app/components/ContactForm";
+import Decorated, { Garland, HeroPlants } from "@/app/components/Decorated";
 import JsonLd from "@/app/components/JsonLd";
 import SiteHeader from "@/app/components/SiteHeader";
 import type { Photo } from "@/app/photos";
@@ -114,22 +115,7 @@ export default async function Home() {
             </Link>
             <p className="mt-3 text-base font-semibold">{hero.online}</p>
           </div>
-          <Image
-            src="/images/plum.png"
-            alt=""
-            width={1024}
-            height={1536}
-            sizes="220px"
-            className="pointer-events-none absolute -left-20 bottom-0 z-20 hidden w-[15vw] max-w-[240px] md:block"
-          />
-          <Image
-            src="/images/rose.png"
-            alt=""
-            width={1024}
-            height={1536}
-            sizes="320px"
-            className="pointer-events-none absolute -right-8 bottom-4 z-20 w-32 md:bottom-0 md:w-[20vw] md:max-w-[310px]"
-          />
+          <HeroPlants />
         </section>
 
         <section id="services" aria-label="Our services" className="relative z-10 -mt-12 md:-mt-[110px]">
@@ -159,26 +145,28 @@ export default async function Home() {
           </ul>
         </section>
 
-        <section className="relative overflow-hidden bg-dune text-foam">
-          <div className={`${wrap} relative z-10 grid items-center gap-12 py-16 md:grid-cols-[1.1fr_1fr] md:pb-24 md:pt-12`}>
+        <Decorated spot="home.mission" base="bg-dune text-foam">
+          <div className={`${wrap} grid items-center gap-12 py-16 md:grid-cols-[1.1fr_1fr] md:pb-24 md:pt-12`}>
             <div>
               <h2 className="lg:whitespace-nowrap">{mission.heading}</h2>
               <p className="mt-5 max-w-[46ch] text-xl">{mission.lead}</p>
               <p className="mt-4 max-w-[60ch]">{mission.body}</p>
             </div>
-            <div className="flex items-center justify-center">
-              <Snapshot photo={photos.path} className="w-[53%] -rotate-6" />
-              <Snapshot photo={photos.wade} className="-ml-4 mt-10 w-[53%] rotate-5" />
-            </div>
+            <Garland spot="home.mission">
+              <div className="flex items-center justify-center">
+                <Snapshot photo={photos.path} className="w-[53%] -rotate-6" />
+                <Snapshot photo={photos.wade} className="-ml-4 mt-10 w-[53%] rotate-5" />
+              </div>
+            </Garland>
           </div>
-          <Image src="/images/grass.png" alt="" width={1024} height={1536} sizes="200px" className="pointer-events-none absolute -bottom-6 -left-14 w-36 md:w-48" />
-          <Image src="/images/grass.png" alt="" width={1024} height={1536} sizes="200px" className="pointer-events-none absolute -bottom-6 -right-14 w-36 -scale-x-100 md:w-48" />
-        </section>
+        </Decorated>
 
-        <section id="about" className={`${wrap} py-20 md:py-28`}>
-          <div className="grid gap-12 md:grid-cols-[1fr_1.4fr]">
+        <Decorated spot="home.about" id="about" className="py-20 md:py-28">
+          <div className={`${wrap} grid gap-12 md:grid-cols-[1fr_1.4fr]`}>
             <figure>
-              <Snapshot photo={photos.erin} className="-rotate-2" />
+              <Garland spot="home.about">
+                <Snapshot photo={photos.erin} className="-rotate-2" />
+              </Garland>
               <figcaption className="mt-5 font-semibold">Erin Aylmer, MS, MMFT</figcaption>
             </figure>
             <div className="max-w-[62ch]">
@@ -192,9 +180,9 @@ export default async function Home() {
               ))}
             </div>
           </div>
-        </section>
+        </Decorated>
 
-        <section className="bg-white py-20 md:py-28">
+        <Decorated spot="home.why" base="bg-white" className="py-20 md:py-28">
           <div className={`${wrap} grid items-center gap-12 md:grid-cols-[1.3fr_1fr]`}>
             <div>
               <h2>{why.heading}</h2>
@@ -208,11 +196,14 @@ export default async function Home() {
                 ))}
               </dl>
             </div>
-            <Snapshot photo={photos.tree} className="mx-auto w-full max-w-sm rotate-3" />
+            <Garland spot="home.why" className="mx-auto w-full max-w-sm">
+              <Snapshot photo={photos.tree} className="rotate-3" />
+            </Garland>
           </div>
-        </section>
+        </Decorated>
 
-        <section className={`${wrap} py-20 md:py-28`}>
+        <Decorated spot="home.stories" className="py-20 md:py-28">
+          <div className={wrap}>
           <h2>{stories.heading}</h2>
           <div className="mt-10 grid gap-10 md:grid-cols-3">
             {stories.items.map(({ name, quote }) => (
@@ -222,9 +213,10 @@ export default async function Home() {
               </figure>
             ))}
           </div>
-        </section>
+          </div>
+        </Decorated>
 
-        <section id="contact" className="bg-tide/30 py-20 md:py-28">
+        <Decorated spot="home.contact" id="contact" base="bg-tide/30" className="py-20 md:py-28">
           <div className={`${wrap} grid gap-12 md:grid-cols-[1fr_1.3fr]`}>
             <div>
               <h2>{contact.heading}</h2>
@@ -241,7 +233,7 @@ export default async function Home() {
             </div>
             <ContactForm submitLabel={submitLabel} />
           </div>
-        </section>
+        </Decorated>
       </main>
 
     </>

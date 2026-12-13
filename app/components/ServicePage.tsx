@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { buttonsFrom, getHome, getPhotos, getService, telHref, type PhotoKey } from "@/lib/content";
 import { SITE_URL, providerFor, serviceSlugs, type ServiceSlug } from "../site";
+import Decorated from "./Decorated";
 import JsonLd from "./JsonLd";
 import SiteHeader from "./SiteHeader";
 
@@ -47,6 +48,7 @@ export default async function ServicePage({ slug }: { slug: ServiceSlug }) {
           </svg>
         </div>
 
+        <Decorated as="div" spot={`${slug}.intro`}>
         <article className={`${wrap} pb-16 pt-6`}>
           <nav aria-label="Breadcrumb" className="text-base">
             <Link href="/" className="underline underline-offset-4">Home</Link> / <span aria-current="page">{service.name}</span>
@@ -75,8 +77,9 @@ export default async function ServicePage({ slug }: { slug: ServiceSlug }) {
             </section>
           ))}
         </article>
+        </Decorated>
 
-        <section className="bg-dune py-14 text-foam">
+        <Decorated spot={`${slug}.reach`} base="bg-dune text-foam" className="py-14">
           <div className={wrap}>
             <h2>Reach out to us today</h2>
             <p className="mt-4">
@@ -86,9 +89,10 @@ export default async function ServicePage({ slug }: { slug: ServiceSlug }) {
               <Link href={contactLink} className={button}>{contactLabel}</Link>
             </div>
           </div>
-        </section>
+        </Decorated>
 
-        <nav aria-label="Other services" className={`${wrap} py-14`}>
+        <Decorated spot={`${slug}.other`} className="py-14">
+        <nav aria-label="Other services" className={wrap}>
           <h2>Other services</h2>
           <ul className="mt-5 divide-y divide-tide border-y border-tide">
             {others.map((other) => (
@@ -101,6 +105,7 @@ export default async function ServicePage({ slug }: { slug: ServiceSlug }) {
             ))}
           </ul>
         </nav>
+        </Decorated>
       </main>
     </>
   );

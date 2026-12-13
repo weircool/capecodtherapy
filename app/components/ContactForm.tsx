@@ -11,7 +11,7 @@ export default function ContactForm({ submitLabel }: { submitLabel: string }) {
   const [state, action, pending] = useActionState(submitLead, null);
 
   if (state?.ok) {
-    return <p role="status" className="rounded-2xl bg-white p-8 text-xl">{state.message}</p>;
+    return <p role="status" className="rounded-2xl bg-white p-8 text-xl text-ink">{state.message}</p>;
   }
 
   function send(form: FormData) {
@@ -66,7 +66,7 @@ export default function ContactForm({ submitLabel }: { submitLabel: string }) {
         >
           {pending ? "Sending…" : submitLabel}
         </button>
-        {state && <p role="alert" className="mt-3 font-semibold text-coral-deep">{state.message}</p>}
+        {state && <p role="alert" className="mt-3 rounded-lg bg-white px-3 py-2 font-semibold text-coral-deep">{state.message}</p>}
       </div>
     </form>
   );

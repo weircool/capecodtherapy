@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Markdown from "react-markdown";
+import Decorated from "@/app/components/Decorated";
 import JsonLd from "@/app/components/JsonLd";
 import SiteHeader from "@/app/components/SiteHeader";
 import { SITE_NAME, SITE_URL } from "@/app/site";
@@ -44,7 +45,9 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
         }}
       />
       <SiteHeader />
-      <main className="mx-auto w-full max-w-3xl px-6 py-10 md:px-10 md:py-16">
+      <main>
+        <Decorated as="div" spot="blog.post">
+        <div className="mx-auto w-full max-w-3xl px-6 py-10 md:px-10 md:py-16">
         <Link href="/blog" className="underline underline-offset-4">All articles</Link>
         <article>
           <h1 className="mt-4 text-[2.25rem] md:text-[3.25rem]">{post.title}</h1>
@@ -61,6 +64,8 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
             {contactLabel}
           </Link>
         </p>
+        </div>
+        </Decorated>
       </main>
     </>
   );
