@@ -7,7 +7,7 @@ import { heardAbout } from "@/lib/referrals";
 
 const field = "mt-1 w-full rounded-xl border border-ink/60 bg-white px-4 py-3 text-ink caret-coral";
 
-export default function ContactForm() {
+export default function ContactForm({ submitLabel }: { submitLabel: string }) {
   const [state, action, pending] = useActionState(submitLead, null);
 
   if (state?.ok) {
@@ -64,7 +64,7 @@ export default function ContactForm() {
           disabled={pending}
           className="cursor-pointer rounded-full bg-coral px-10 py-4 font-semibold text-white transition-colors hover:bg-coral-deep disabled:opacity-60"
         >
-          {pending ? "Sending…" : "Submit"}
+          {pending ? "Sending…" : submitLabel}
         </button>
         {state && <p role="alert" className="mt-3 font-semibold text-coral-deep">{state.message}</p>}
       </div>

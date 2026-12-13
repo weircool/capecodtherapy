@@ -6,6 +6,7 @@ import Markdown from "react-markdown";
 import JsonLd from "@/app/components/JsonLd";
 import SiteHeader from "@/app/components/SiteHeader";
 import { SITE_NAME, SITE_URL } from "@/app/site";
+import { buttonsFrom, getHome } from "@/lib/content";
 import { getPublishedPost } from "@/lib/posts";
 
 // Posts are added from the admin, so pages render when first requested.
@@ -27,6 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
 export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
   const post = await getPublishedPost((await params).slug);
   if (!post) notFound();
+  const { contactLabel, contactLink } = buttonsFrom(await getHome());
 
   return (
     <>
@@ -55,8 +57,8 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
           </div>
         </article>
         <p className="mt-12">
-          <Link href="/#contact" className="inline-block rounded-full bg-coral px-10 py-4 font-semibold text-white hover:bg-coral-deep">
-            Contact Us
+          <Link href={contactLink} className="inline-block rounded-full bg-coral px-10 py-4 font-semibold text-white hover:bg-coral-deep">
+            {contactLabel}
           </Link>
         </p>
       </main>

@@ -3,7 +3,7 @@ import { services, serviceSlugs } from "@/app/site";
 import { card } from "../../ui";
 
 export default function ContentList() {
-  const pages = [["home", "Home page, contact details and testimonials"], ...serviceSlugs.map((s) => [s, services[s].name])];
+  const pages = [["home", "Home page, contact details, buttons and testimonials"], ...serviceSlugs.map((s) => [s, services[s].name])];
   return (
     <>
       <h1 className="mb-5 text-3xl">Page text</h1>

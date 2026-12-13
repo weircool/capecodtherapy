@@ -5,6 +5,11 @@
     "address": "Mashpee, Mass",
     "availability": "Serving clients online throughout Massachusetts"
   },
+  "buttons": {
+    "contactLabel": "Contact Us",
+    "contactLink": "/#contact",
+    "submitLabel": "Submit"
+  },
   "hero": {
     "headline1": "Nurturing Families.",
     "headline2": "Together.",

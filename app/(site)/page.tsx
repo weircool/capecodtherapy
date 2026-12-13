@@ -6,7 +6,7 @@ import JsonLd from "@/app/components/JsonLd";
 import SiteHeader from "@/app/components/SiteHeader";
 import type { Photo } from "@/app/photos";
 import { providerFor, serviceSlugs } from "@/app/site";
-import { getHome, getPhotos, getService, pageMetadata, telHref } from "@/lib/content";
+import { buttonsFrom, getHome, getPhotos, getService, pageMetadata, telHref } from "@/lib/content";
 
 export const generateMetadata = (): Promise<Metadata> => pageMetadata("/");
 
@@ -71,11 +71,14 @@ function Snapshot({ photo, className }: { photo: Photo; className: string }) {
 }
 
 export default async function Home() {
-  const [{ settings, hero, mission, about, why, stories, contact }, photos, ...serviceContent] = await Promise.all([
+  const [home, photos, ...serviceContent] = await Promise.all([
     getHome(),
     getPhotos(),
     ...serviceSlugs.map(getService),
   ]);
+
+  const { settings, hero, mission, about, why, stories, contact } = home;
+  const { contactLabel, contactLink, submitLabel } = buttonsFrom(home);
 
   return (
     <>
@@ -103,12 +106,12 @@ export default async function Home() {
             <p className="mt-4 max-w-[34ch] text-xl font-semibold leading-snug md:max-w-none md:text-[1.75rem]">
               {hero.sub}
             </p>
-            <a href="#contact" className={`${button} mt-6 px-10 py-3.5 text-xl`}>
-              Contact Us
+            <Link href={contactLink} className={`${button} mt-6 px-10 py-3.5 text-xl`}>
+              {contactLabel}
               <svg viewBox="0 0 24 24" className="ml-2 inline size-5 align-[-0.15em]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M4 12h15m-6-6 6 6-6 6" />
               </svg>
-            </a>
+            </Link>
             <p className="mt-3 text-base font-semibold">{hero.online}</p>
           </div>
           <Image
@@ -236,7 +239,7 @@ export default async function Home() {
                 {settings.availability}
               </p>
             </div>
-            <ContactForm />
+            <ContactForm submitLabel={submitLabel} />
           </div>
         </section>
       </main>

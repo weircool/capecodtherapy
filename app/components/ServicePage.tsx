@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getHome, getPhotos, getService, telHref, type PhotoKey } from "@/lib/content";
+import { buttonsFrom, getHome, getPhotos, getService, telHref, type PhotoKey } from "@/lib/content";
 import { SITE_URL, providerFor, serviceSlugs, type ServiceSlug } from "../site";
 import JsonLd from "./JsonLd";
 import SiteHeader from "./SiteHeader";
@@ -9,12 +9,14 @@ const wrap = "mx-auto w-full max-w-3xl px-6 md:px-10";
 const button = "inline-block w-full rounded-full bg-coral px-10 py-4 text-center font-semibold text-white transition-colors hover:bg-coral-deep sm:w-auto";
 
 export default async function ServicePage({ slug }: { slug: ServiceSlug }) {
-  const [service, photos, { settings }, ...others] = await Promise.all([
+  const [service, photos, home, ...others] = await Promise.all([
     getService(slug),
     getPhotos(),
     getHome(),
     ...serviceSlugs.filter((s) => s !== slug).map(async (s) => ({ slug: s, ...(await getService(s)) })),
   ]);
+  const { settings } = home;
+  const { contactLabel, contactLink } = buttonsFrom(home);
   const photo = photos[service.photo as PhotoKey];
   const url = `${SITE_URL}/${slug}`;
 
@@ -52,7 +54,7 @@ export default async function ServicePage({ slug }: { slug: ServiceSlug }) {
           <h1 className="mt-4 text-[2.25rem] md:text-[3.25rem]">{service.heading}</h1>
           <p className="mt-5 text-xl">{service.intro}</p>
           <div className="mt-8">
-            <Link href="/#contact" className={button}>Contact Us</Link>
+            <Link href={contactLink} className={button}>{contactLabel}</Link>
           </div>
 
           <h2 className="mt-14">When people reach out</h2>
@@ -81,7 +83,7 @@ export default async function ServicePage({ slug }: { slug: ServiceSlug }) {
               Send a message, or call <a className="font-semibold underline underline-offset-4" href={telHref(settings.phone)}>{settings.phone}</a>.
             </p>
             <div className="mt-6">
-              <Link href="/#contact" className={button}>Contact Us</Link>
+              <Link href={contactLink} className={button}>{contactLabel}</Link>
             </div>
           </div>
         </section>

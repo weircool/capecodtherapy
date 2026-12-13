@@ -59,4 +59,15 @@ export async function pageMetadata(path: SeoPath) {
   };
 }
 
+/** Button text and link from the admin, falling back to the defaults if blank or unusable. */
+export function buttonsFrom({ buttons }: Home) {
+  let link = buttons.contactLink;
+  if (link.startsWith("#")) link = `/${link}`; // the form is on the home page
+  return {
+    contactLabel: buttons.contactLabel || home.buttons.contactLabel,
+    contactLink: /^(\/(?!\/)|https?:\/\/|mailto:|tel:)/.test(link) ? link : home.buttons.contactLink,
+    submitLabel: buttons.submitLabel || home.buttons.submitLabel,
+  };
+}
+
 export const telHref = (phone: string) => `tel:+1${phone.replace(/\D/g, "").slice(-10)}`;
