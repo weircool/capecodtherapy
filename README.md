@@ -45,3 +45,5 @@ Text in `content/` and photos in `app/photos.ts` are the starting values. Anythi
 replaces them; "Restore original" on the Photos page brings a photo back.
 
 Before launch set `NEXT_PUBLIC_SITE_URL` to the live domain (used in canonical links, the sitemap and structured data).
+
+Wherever the admin takes a photo, "Pick from gallery" offers every earlier upload and the site's original photos.

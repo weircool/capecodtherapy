@@ -3,6 +3,7 @@
 /* eslint-disable @next/next/no-img-element -- admin preview only */
 import { upload } from "@vercel/blob/client";
 import { useState } from "react";
+import Gallery from "./Gallery";
 import PhotoMaker from "./PhotoMaker";
 import { quiet } from "./ui";
 
@@ -44,11 +45,20 @@ export default function ImagePicker({ name, value, generate }: { name: string; v
     <div>
       {url && <img src={url} alt="" className="mb-2 h-32 rounded-lg object-cover" />}
       <input type="hidden" name={name} value={url} />
-      {/* The browser's own "Choose File" button is hidden so there is only one, but stays reachable by keyboard. */}
-      <label className={`${quiet} inline-block focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ink`}>
-        Choose a photo
-        <input type="file" accept="image/*" className="sr-only" onChange={(e) => pick(e.target.files?.[0])} />
-      </label>
+      <div className="flex flex-wrap items-center gap-3">
+        {/* The browser's own "Choose File" button is hidden so there is only one, but stays reachable by keyboard. */}
+        <label className={`${quiet} inline-block focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ink`}>
+          Choose a photo
+          <input type="file" accept="image/*" className="sr-only" onChange={(e) => pick(e.target.files?.[0])} />
+        </label>
+        <Gallery
+          current={url}
+          onPick={(picked) => {
+            setUrl(picked);
+            setStatus("Picked. Check the description still fits, then press Save.");
+          }}
+        />
+      </div>
       <p role="status" className="mt-1">{status}</p>
       {generate && <PhotoMaker onPick={pick} />}
     </div>
