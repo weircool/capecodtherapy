@@ -27,5 +27,9 @@
       "q": "What about fees and insurance?",
       "a": "Ask when you get in touch, along with any questions about scheduling."
     }
-  ]
+  ],
+  "reach": {
+    "heading": "Reach out to us today",
+    "text": "Send a message."
+  }
 }

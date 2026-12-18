@@ -82,9 +82,10 @@ export default async function ServicePage({ slug }: { slug: ServiceSlug }) {
 
         <Decorated spot={`${slug}.reach`} base="bg-dune text-foam" className="py-14">
           <div className={wrap}>
-            <h2>Reach out to us today</h2>
+            <h2>{service.reach.heading}</h2>
             <p className="mt-4">
-              Send a message{phone && <>, or call <a className="font-semibold underline underline-offset-4" href={telHref(phone)}>{phone}</a></>}.
+              {service.reach.text}
+              {phone && <> Or call <a className="font-semibold underline underline-offset-4" href={telHref(phone)}>{phone}</a>.</>}
             </p>
             <div className="mt-6">
               <Link href={contactLink} className={button}>{contactLabel}</Link>
