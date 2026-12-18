@@ -34,7 +34,7 @@ export async function submitLead(_: LeadState, form: FormData): Promise<LeadStat
     );
   } catch (error) {
     console.error("lead insert failed", error);
-    return { ok: false, message: "Something went wrong. Please call or email instead." };
+    return { ok: false, message: "Something went wrong. Please try again in a few minutes." };
   }
   return thanks;
 }

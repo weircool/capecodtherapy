@@ -1,9 +1,11 @@
 import Link from "next/link";
-import { getHome, telHref } from "@/lib/content";
+import { contactsFrom, getHome, telHref } from "@/lib/content";
 import { SITE_NAME, services, serviceSlugs } from "../site";
 
 export default async function SiteFooter() {
-  const { settings } = (await getHome());
+  const data = await getHome();
+  const { settings } = data;
+  const { phone, email } = contactsFrom(data);
   const link = "inline-block py-2 underline-offset-4 hover:underline";
   return (
     <footer className="bg-dune py-12 text-foam">
@@ -21,10 +23,9 @@ export default async function SiteFooter() {
           </ul>
         </nav>
         <p>
-          <a className={link} href={telHref(settings.phone)}>{settings.phone}</a>
-          <br />
-          <a className={link} href={`mailto:${settings.email}`}>{settings.email}</a>
-          <br />
+          {phone && <><a className={link} href={telHref(phone)}>{phone}</a><br /></>}
+          {email && <><a className={link} href={`mailto:${email}`}>{email}</a><br /></>}
+          {!phone && !email && <><Link className={link} href="/#contact">Send us a message</Link><br /></>}
           {settings.address}. {settings.availability}.
         </p>
         <p>

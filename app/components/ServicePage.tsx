@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { buttonsFrom, getHome, getPhotos, getService, telHref, type PhotoKey } from "@/lib/content";
+import { buttonsFrom, contactsFrom, getHome, getPhotos, getService, telHref, type PhotoKey } from "@/lib/content";
 import { SITE_URL, providerFor, serviceSlugs, type ServiceSlug } from "../site";
 import Decorated from "./Decorated";
 import JsonLd from "./JsonLd";
@@ -16,7 +16,8 @@ export default async function ServicePage({ slug }: { slug: ServiceSlug }) {
     getHome(),
     ...serviceSlugs.filter((s) => s !== slug).map(async (s) => ({ slug: s, ...(await getService(s)) })),
   ]);
-  const { settings } = home;
+  const contacts = contactsFrom(home);
+  const { phone } = contacts;
   const { contactLabel, contactLink } = buttonsFrom(home);
   const photo = photos[service.photo as PhotoKey];
   const url = `${SITE_URL}/${slug}`;
@@ -27,7 +28,7 @@ export default async function ServicePage({ slug }: { slug: ServiceSlug }) {
         data={{
           "@context": "https://schema.org",
           "@graph": [
-            { "@type": "Service", name: service.name, description: service.description, url, provider: providerFor(settings) },
+            { "@type": "Service", name: service.name, description: service.description, url, provider: providerFor(contacts) },
             {
               "@type": "BreadcrumbList",
               itemListElement: [
@@ -83,7 +84,7 @@ export default async function ServicePage({ slug }: { slug: ServiceSlug }) {
           <div className={wrap}>
             <h2>Reach out to us today</h2>
             <p className="mt-4">
-              Send a message, or call <a className="font-semibold underline underline-offset-4" href={telHref(settings.phone)}>{settings.phone}</a>.
+              Send a message{phone && <>, or call <a className="font-semibold underline underline-offset-4" href={telHref(phone)}>{phone}</a></>}.
             </p>
             <div className="mt-6">
               <Link href={contactLink} className={button}>{contactLabel}</Link>

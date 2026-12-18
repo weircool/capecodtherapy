@@ -5,7 +5,7 @@ import { useRef } from "react";
 
 type Item = { href: string; label: string };
 
-export default function MobileMenu({ items, phone, phoneHref }: { items: Item[]; phone: string; phoneHref: string }) {
+export default function MobileMenu({ items, phone, phoneHref }: { items: Item[]; phone: string | null; phoneHref: string }) {
   const panel = useRef<HTMLDivElement>(null);
   const close = () => panel.current?.hidePopover();
   const icon = "size-7 fill-none stroke-current stroke-2 [stroke-linecap:round]";
@@ -35,9 +35,11 @@ export default function MobileMenu({ items, phone, phoneHref }: { items: Item[];
               ))}
             </ul>
           </nav>
-          <a href={phoneHref} className="mt-8 rounded-full bg-coral py-4 text-center font-semibold text-white">
-            Call {phone}
-          </a>
+          {phone && (
+            <a href={phoneHref} className="mt-8 rounded-full bg-coral py-4 text-center font-semibold text-white">
+              Call {phone}
+            </a>
+          )}
         </div>
       </div>
     </div>

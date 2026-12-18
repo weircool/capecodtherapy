@@ -86,4 +86,12 @@ export function menuFrom(items: Home["menu"], fallback: Home["menu"]) {
   return usable.length ? usable : fallback;
 }
 
+/** Phone and email to show. Blank or placeholder text counts as none, so no dead links appear. */
+export function contactsFrom({ settings: { phone, email } }: Home) {
+  return {
+    phone: phone.replace(/\D/g, "").length >= 10 ? phone : null,
+    email: /^\S+@\S+\.\S+$/.test(email) ? email : null,
+  };
+}
+
 export const telHref = (phone: string) => `tel:+1${phone.replace(/\D/g, "").slice(-10)}`;

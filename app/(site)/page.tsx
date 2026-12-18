@@ -7,7 +7,7 @@ import JsonLd from "@/app/components/JsonLd";
 import SiteHeader from "@/app/components/SiteHeader";
 import type { Photo } from "@/app/photos";
 import { providerFor, serviceSlugs } from "@/app/site";
-import { buttonsFrom, getHome, getPhotos, getService, pageMetadata, telHref } from "@/lib/content";
+import { buttonsFrom, contactsFrom, getHome, getPhotos, getService, pageMetadata, telHref } from "@/lib/content";
 
 export const generateMetadata = (): Promise<Metadata> => pageMetadata("/");
 
@@ -79,11 +79,12 @@ export default async function Home() {
   ]);
 
   const { settings, hero, mission, about, why, stories, contact } = home;
+  const { phone, email } = contactsFrom(home);
   const { contactLabel, contactLink, submitLabel } = buttonsFrom(home);
 
   return (
     <>
-      <JsonLd data={{ "@context": "https://schema.org", ...providerFor(settings) }} />
+      <JsonLd data={{ "@context": "https://schema.org", ...providerFor(contactsFrom(home)) }} />
       <SiteHeader overlay />
 
       <main id="top">
@@ -220,11 +221,12 @@ export default async function Home() {
           <div className={`${wrap} grid gap-12 md:grid-cols-[1fr_1.3fr]`}>
             <div>
               <h2>{contact.heading}</h2>
-              <p className="mt-6">
-                <a className="font-semibold underline underline-offset-4" href={telHref(settings.phone)}>{settings.phone}</a>
-                <br />
-                <a className="font-semibold underline underline-offset-4" href={`mailto:${settings.email}`}>{settings.email}</a>
-              </p>
+              {(phone || email) && (
+                <p className="mt-6">
+                  {phone && <><a className="font-semibold underline underline-offset-4" href={telHref(phone)}>{phone}</a><br /></>}
+                  {email && <a className="font-semibold underline underline-offset-4" href={`mailto:${email}`}>{email}</a>}
+                </p>
+              )}
               <p className="mt-4">
                 {settings.address}
                 <br />

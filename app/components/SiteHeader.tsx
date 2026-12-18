@@ -1,13 +1,14 @@
 import Link from "next/link";
 import home from "@/content/home.json";
-import { getHome, menuFrom, telHref } from "@/lib/content";
+import { contactsFrom, getHome, menuFrom, telHref } from "@/lib/content";
 import { SITE_NAME } from "../site";
 import MobileMenu from "./MobileMenu";
 
 /** `overlay` lays the header over a photo (home page). */
 export default async function SiteHeader({ overlay = false }: { overlay?: boolean }) {
-  const { settings, menu, phoneMenu } = await getHome();
-  const { phone } = settings;
+  const data = await getHome();
+  const { menu, phoneMenu } = data;
+  const { phone } = contactsFrom(data);
   const desktop = menuFrom(menu, home.menu);
   const mobile = menuFrom(phoneMenu, home.phoneMenu);
   return (
@@ -28,7 +29,7 @@ export default async function SiteHeader({ overlay = false }: { overlay?: boolea
             ))}
           </ul>
         </nav>
-        <MobileMenu items={mobile} phone={phone} phoneHref={telHref(phone)} />
+        <MobileMenu items={mobile} phone={phone} phoneHref={telHref(phone ?? "")} />
       </div>
     </header>
   );

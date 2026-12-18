@@ -22,13 +22,13 @@ export const services = {
 export type ServiceSlug = keyof typeof services;
 export const serviceSlugs = Object.keys(services) as ServiceSlug[];
 
-export const providerFor = ({ email, phone }: { email: string; phone: string }) => ({
+export const providerFor = ({ email, phone }: { email: string | null; phone: string | null }) => ({
   "@type": "ProfessionalService",
   "@id": `${SITE_URL}/#practice`,
   name: SITE_NAME,
   url: SITE_URL,
-  email,
-  telephone: `+1-${phone}`,
+  ...(email && { email }),
+  ...(phone && { telephone: `+1-${phone}` }),
   address: { "@type": "PostalAddress", addressLocality: "Mashpee", addressRegion: "MA", addressCountry: "US" },
   areaServed: { "@type": "State", name: "Massachusetts" },
 });
