@@ -26,7 +26,7 @@ export default async function SiteFooter() {
           {phone && <><a className={link} href={telHref(phone)}>{phone}</a><br /></>}
           {email && <><a className={link} href={`mailto:${email}`}>{email}</a><br /></>}
           {!phone && !email && <><Link className={link} href="/#contact">Send us a message</Link><br /></>}
-          {settings.address}. {settings.availability}.
+          {[settings.address, settings.availability].filter(Boolean).map((line) => `${line}.`).join(" ")}
         </p>
         <p>
           In a crisis? Call or text{" "}

@@ -227,11 +227,13 @@ export default async function Home() {
                   {email && <a className="font-semibold underline underline-offset-4" href={`mailto:${email}`}>{email}</a>}
                 </p>
               )}
-              <p className="mt-4">
-                {settings.address}
-                <br />
-                {settings.availability}
-              </p>
+              {(settings.address || settings.availability) && (
+                <p className="mt-4">
+                  {settings.address}
+                  <br />
+                  {settings.availability}
+                </p>
+              )}
             </div>
             <ContactForm submitLabel={submitLabel} />
           </div>
